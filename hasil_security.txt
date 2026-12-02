@@ -1,0 +1,11 @@
+Grants for sensor_ingest@localhost
+GRANT USAGE ON *.* TO `sensor_ingest`@`localhost`
+GRANT SELECT (`node_id`) ON `edge_gateway_db`.`nodes` TO `sensor_ingest`@`localhost`
+GRANT INSERT ON `edge_gateway_db`.`sensor_readings` TO `sensor_ingest`@`localhost`
+Grants for dashboard_viewer@localhost
+GRANT USAGE ON *.* TO `dashboard_viewer`@`localhost`
+GRANT SELECT ON `edge_gateway_db`.`v_monitoring_publik` TO `dashboard_viewer`@`localhost`
+GRANT SELECT ON `edge_gateway_db`.`zones` TO `dashboard_viewer`@`localhost`
+Grants for gateway_admin@localhost
+GRANT USAGE ON *.* TO `gateway_admin`@`localhost`
+GRANT ALL PRIVILEGES ON `edge_gateway_db`.* TO `gateway_admin`@`localhost`

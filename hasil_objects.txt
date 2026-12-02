@@ -1,0 +1,7 @@
+zona_id	nama_zona	jumlah_node_aktif	total_bacaan	rata_suhu_c	rata_kelembapan_pct	cahaya_maks_lux	tegangan_min_v
+1	Zona Utama (Asli)	54	194400	22.48	37.73	537.3	2.594
+2	Zona Ekspansi Utara	54	194400	22.23	41.82	537.3	2.276
+3	Zona Ekspansi Timur	54	194400	23.73	40.76	478.4	2.276
+4	Zona Ekspansi Selatan	38	136800	21.99	39.30	456.3	2.200
+batas_retensi	total_baris_dibersihkan	status_operasi
+2026-01-01 00:00:00	0	Pembersihan rolling window selesai
