@@ -19,7 +19,7 @@ SELECT
     MIN(r.tegangan_v) AS tegangan_terendah
 FROM sensor_readings r
 JOIN nodes n ON r.node_id = n.node_id
-WHERE r.tegangan_v < 2.200
+WHERE r.tegangan_v < 2.400
 GROUP BY n.zona_id, r.node_id
 ORDER BY tegangan_terendah ASC
 LIMIT 15;
@@ -63,3 +63,19 @@ FROM sensor_readings
 WHERE node_id = 105
 ORDER BY waktu_baca DESC
 LIMIT 10;
+
+-- Q6: Agregasi per Node per Jam (Memanfaatkan Clustered Primary Key)
+EXPLAIN ANALYZE
+SELECT
+    node_id,
+    DATE_FORMAT(waktu_baca, '%Y-%m-%d %H:00:00') AS jam,
+    ROUND(AVG(suhu_c), 2) AS rerata_suhu,
+    ROUND(MIN(suhu_c), 2) AS min_suhu,
+    ROUND(MAX(suhu_c), 2) AS max_suhu,
+    ROUND(AVG(kelembapan_pct), 2) AS rerata_kelembapan,
+    COUNT(*) AS jumlah_sampel
+FROM sensor_readings
+WHERE node_id = 105
+  AND waktu_baca >= '2026-01-01 12:00:00'
+  AND waktu_baca <  '2026-01-01 13:00:00'
+GROUP BY node_id, jam;

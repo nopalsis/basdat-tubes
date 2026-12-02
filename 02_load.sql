@@ -108,6 +108,9 @@ DELIMITER ;
 CALL sp_load_profil_d();
 DROP PROCEDURE sp_load_profil_d;
 
+SELECT COUNT(*) AS baris_mentah FROM stg_raw_readings;
+SELECT @pool_size AS pool_bersih;
+
 -- G. Bersihkan tabel staging agar tidak membebani kapasitas disk akhir
 DROP TABLE IF EXISTS stg_raw_readings;
 DROP TABLE IF EXISTS stg_mote_locs;
